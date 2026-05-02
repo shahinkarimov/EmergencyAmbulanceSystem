@@ -1,0 +1,63 @@
+﻿using System;
+using System.Collections.Concurrent;
+using System.Text.RegularExpressions;
+using System.Threading;
+
+namespace Ambulance.Helpers
+{
+    internal static class ValidationHelper
+    {
+        private static int _patientIdCounter = 0;
+        private static int _ambulanceIdCounter = 0;
+        private static int _caseCounter = 1000; // to produce EMG1001 on first increment
+        private static readonly ConcurrentDictionary<string, bool> _usedCaseNos = new();
+
+        public static bool CheckFullName(string fullName)
+        {
+            // Tam ad? yoxlay?r: ?n az? ad v? soyad olmal?d?r
+            // S?b?b: Sad? validasiya qaydas? olaraq istifad?�inin tam ad? t?min edilm?lidir.
+            if (string.IsNullOrWhiteSpace(fullName)) return false;
+            var parts = fullName.Trim().Split(' ', StringSplitOptions.RemoveEmptyEntries);
+            return parts.Length >= 2;
+        }
+
+        public static bool CheckPhoneNumber(string phone)
+        {
+            // Telefon yaln?z r?q?ml?rd?n ibar?t olmal?d?r v? 10-15 simvol aras?
+            // S?b?b: Kontakt ���n standard format?n t?min edilm?si.
+            if (string.IsNullOrWhiteSpace(phone)) return false;
+            if (phone.Length < 10 || phone.Length > 15) return false;
+            return Regex.IsMatch(phone, "^[0-9]+$");
+        }
+
+        public static bool CheckLocation(string location)
+        {
+            // S?b?b: Lokasiya bo? olmamal?d?r, ��nki �a??r?? ���n �nvan vacibdir.
+            return !string.IsNullOrWhiteSpace(location);
+        }
+
+        public static int GeneratePatientId()
+        {
+            return Interlocked.Increment(ref _patientIdCounter);
+        }
+
+        public static int GenerateAmbulanceId()
+        {
+            return Interlocked.Increment(ref _ambulanceIdCounter);
+        }
+
+        public static string GenerateCaseNo()
+        {
+            while (true)
+            {
+                var next = Interlocked.Increment(ref _caseCounter);
+                var caseNo = $"EMG{next}";
+                if (_usedCaseNos.TryAdd(caseNo, true))
+                {
+                    return caseNo;
+                }
+                // else loop to generate another
+            }
+        }
+    }
+}

@@ -1,0 +1,178 @@
+﻿using System;
+using Ambulance.Models;
+using Ambulance.Services;
+
+namespace Ambulance
+{
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            // Proqramın əsas döngüsü: menyu əsaslı istifadəçi interfeysi
+            // Biznes qaydası: Status axını yalnız xidmət daxilində mümkün olacaq
+            var service = new EmergencyService();
+            while (true)
+            {
+                Console.WriteLine("\n--- Emergency Ambulance Dispatch System ---");
+                Console.WriteLine("1. Create Emergency Case");
+                Console.WriteLine("2. Assign Ambulance");
+                Console.WriteLine("3. Start Dispatch");
+                Console.WriteLine("4. Complete Case");
+                Console.WriteLine("5. Get Case by CaseNo");
+                Console.WriteLine("6. Get All Cases");
+                Console.WriteLine("7. Filter by Status");
+                Console.WriteLine("8. High Priority Cases");
+                Console.WriteLine("9. Available Ambulances");
+                Console.WriteLine("10. System Info");
+                Console.WriteLine("0. Exit");
+                Console.Write("Select option: ");
+                var input = Console.ReadLine();
+                Console.WriteLine();
+
+                try
+                {
+                    switch (input)
+                    {
+                        case "1":
+                            CreateCase(service);
+                            break;
+                        case "2":
+                            AssignAmbulance(service);
+                            break;
+                        case "3":
+                            StartDispatch(service);
+                            break;
+                        case "4":
+                            CompleteCase(service);
+                            break;
+                        case "5":
+                            GetCase(service);
+                            break;
+                        case "6":
+                            GetAllCases(service);
+                            break;
+                        case "7":
+                            FilterByStatus(service);
+                            break;
+                        case "8":
+                            ShowHighPriority(service);
+                            break;
+                        case "9":
+                            ShowAvailableAmbulances(service);
+                            break;
+                        case "10":
+                            ShowSystemInfo(service);
+                            break;
+                        case "0":
+                            return;
+                        default:
+                            Console.WriteLine("Invalid option.");
+                            break;
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine($"Error: {ex.Message}");
+                }
+            }
+        }
+
+        static void CreateCase(EmergencyService service)
+        {
+            // Yeni emergency case yaradırıq. Validation `Patient` konstruktorunda edilir.
+            Console.Write("Full Name: ");
+            var name = Console.ReadLine() ?? string.Empty;
+            Console.Write("Phone Number: ");
+            var phone = Console.ReadLine() ?? string.Empty;
+            Console.Write("Location: ");
+            var location = Console.ReadLine() ?? string.Empty;
+            Console.Write("Priority (Low/Medium/High): ");
+            var priorityStr = Console.ReadLine() ?? "Low";
+
+            if (!Enum.TryParse<Priority>(priorityStr, true, out var priority)) priority = Priority.Low;
+
+            var patient = new Patient(name, phone, location);
+            var emg = service.CreateEmergencyCase(patient, priority);
+            Console.WriteLine($"Created case: {emg.CaseNo}");
+        }
+
+        static void AssignAmbulance(EmergencyService service)
+        {
+            // Ambulansı təyin edir. Əgər mövcud ambulans yoxdursa xəta atılacaq.
+            Console.Write("CaseNo: ");
+            var caseNo = Console.ReadLine() ?? string.Empty;
+            service.AssignAmbulance(caseNo);
+            Console.WriteLine("Ambulance assigned.");
+        }
+
+        static void StartDispatch(EmergencyService service)
+        {
+            Console.Write("CaseNo: ");
+            var caseNo = Console.ReadLine() ?? string.Empty;
+            service.StartDispatch(caseNo);
+            Console.WriteLine("Dispatch started.");
+        }
+
+        static void CompleteCase(EmergencyService service)
+        {
+            Console.Write("CaseNo: ");
+            var caseNo = Console.ReadLine() ?? string.Empty;
+            service.CompleteCase(caseNo);
+            Console.WriteLine("Case completed.");
+        }
+
+        static void GetCase(EmergencyService service)
+        {
+            Console.Write("CaseNo: ");
+            var caseNo = Console.ReadLine() ?? string.Empty;
+            var emg = service.GetCase(caseNo);
+            if (emg == null) Console.WriteLine("Not found.");
+            else PrintCase(emg);
+        }
+
+        static void GetAllCases(EmergencyService service)
+        {
+            var all = service.GetAllCases();
+            foreach (var c in all)
+            {
+                PrintCase(c);
+            }
+        }
+
+        static void FilterByStatus(EmergencyService service)
+        {
+            Console.Write("Status (Created/Assigned/OnRoute/Completed): ");
+            var status = Console.ReadLine() ?? string.Empty;
+            var list = service.GetCasesByStatus(status);
+            foreach (var c in list) PrintCase(c);
+        }
+
+        static void ShowHighPriority(EmergencyService service)
+        {
+            var list = service.GetHighPriorityCases();
+            foreach (var c in list) PrintCase(c);
+        }
+
+        static void ShowAvailableAmbulances(EmergencyService service)
+        {
+            var list = service.GetAvailableAmbulances();
+            foreach (var a in list)
+            {
+                Console.WriteLine($"Id:{a.Id} Plate:{a.PlateNumber} Driver:{a.DriverName} Available:{a.IsAvailable}");
+            }
+        }
+
+        static void ShowSystemInfo(EmergencyService service)
+        {
+            Console.WriteLine($"Total Cases: {service.TotalCases}");
+            Console.WriteLine($"Active Cases: {service.ActiveCases}");
+            Console.WriteLine($"Completed Cases: {service.CompletedCases}");
+            Console.WriteLine($"Available Ambulances: {service.AvailableAmbulancesCount}");
+        }
+
+        static void PrintCase(EmergencyCase c)
+        {
+            Console.WriteLine($"Case:{c.CaseNo} Status:{c.Status} Priority:{c.Priority} Patient:{c.Patient.FullName} Phone:{c.Patient.PhoneNumber} Location:{c.Patient.Location} Ambulance:{c.AssignedAmbulance?.PlateNumber ?? "-"}");
+        }
+    }
+}

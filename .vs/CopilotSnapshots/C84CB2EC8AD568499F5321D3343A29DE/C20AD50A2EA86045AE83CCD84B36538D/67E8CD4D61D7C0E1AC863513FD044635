@@ -1,0 +1,98 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using Ambulance.Models;
+using AmbModel = Ambulance.Models.Ambulance;
+
+namespace Ambulance.Services
+{
+    public class EmergencyService
+    {
+        private readonly List<EmergencyCase> _cases = new();
+        private readonly List<AmbModel> _ambulances = new();
+
+        public EmergencyService()
+        {
+            // İlkin ambulans nümunələri əlavə olunur.
+            // Səbəb: Test və demo məqsədləri üçün bir neçə ambulansla başlamaq rahatdır.
+            _ambulances.Add(new AmbModel("34-AMB-001", "Ali Veli"));
+            _ambulances.Add(new AmbModel("34-AMB-002", "Ayse Demir"));
+            _ambulances.Add(new AmbModel("34-AMB-003", "Mehmet Can"));
+        }
+
+        public EmergencyCase CreateEmergencyCase(Patient patient, Priority priority)
+        {
+            // Metod: Yeni çağırış yaratmaq
+            // Səbəb: Xəstə və prioritet daxil edilən zaman yeni EmergencyCase obyekti yaradılmalı və saxlanılmalıdır.
+            var emergencyCase = new EmergencyCase(patient, priority);
+            _cases.Add(emergencyCase);
+            return emergencyCase;
+        }
+
+        public void AddAmbulance(AmbModel ambulance)
+        {
+            if (ambulance == null) throw new ArgumentNullException(nameof(ambulance), "Ambulans null ola bilməz.");
+            _ambulances.Add(ambulance);
+        }
+
+        public void AssignAmbulance(string caseNo)
+        {
+            var emergencyCase = GetCase(caseNo) ?? throw new InvalidOperationException("Çağırış tapılmadı.");
+            if (emergencyCase.Status != EmergencyStatus.Created)
+                throw new InvalidOperationException("Yalnız 'Created' statuslu çağırışlara ambulans təyin edilə bilər.");
+
+            var ambulance = _ambulances.FirstOrDefault(a => a.IsAvailable);
+            if (ambulance == null) throw new InvalidOperationException("Mövcud ambulans tapılmadı.");
+
+            // Ambulansın mövcudluğunu burada dəyişdirmirik.
+            // `EmergencyCase.AssignAmbulance` daxilində ambulans təyin edilərkən
+            // `IsAvailable` false ediləcək — biznes qaydası budur.
+            emergencyCase.AssignAmbulance(ambulance);
+        }
+
+        public void StartDispatch(string caseNo)
+        {
+            var emergencyCase = GetCase(caseNo) ?? throw new InvalidOperationException("Çağırış tapılmadı.");
+            emergencyCase.StartDispatch();
+        }
+
+        public void CompleteCase(string caseNo)
+        {
+            var emergencyCase = GetCase(caseNo) ?? throw new InvalidOperationException("Çağırış tapılmadı.");
+            emergencyCase.CompleteCase();
+        }
+
+        public EmergencyCase? GetCase(string caseNo)
+        {
+            if (string.IsNullOrWhiteSpace(caseNo)) return null;
+            return _cases.FirstOrDefault(c => c.CaseNo.Equals(caseNo, StringComparison.OrdinalIgnoreCase));
+        }
+
+        public IEnumerable<EmergencyCase> GetAllCases()
+        {
+            return _cases.AsReadOnly();
+        }
+
+        public IEnumerable<EmergencyCase> GetCasesByStatus(string status)
+        {
+            if (!Enum.TryParse<EmergencyStatus>(status, true, out var parsed))
+                throw new ArgumentException("Yanlış status.", nameof(status));
+            return _cases.Where(c => c.Status == parsed);
+        }
+
+        public IEnumerable<EmergencyCase> GetHighPriorityCases()
+        {
+            return _cases.Where(c => c.Priority == Priority.High);
+        }
+
+        public IEnumerable<AmbModel> GetAvailableAmbulances()
+        {
+            return _ambulances.Where(a => a.IsAvailable);
+        }
+
+        public int TotalCases => _cases.Count;
+        public int ActiveCases => _cases.Count(c => c.Status != EmergencyStatus.Completed);
+        public int CompletedCases => _cases.Count(c => c.Status == EmergencyStatus.Completed);
+        public int AvailableAmbulancesCount => _ambulances.Count(a => a.IsAvailable);
+    }
+}

@@ -1,0 +1,93 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using Ambulance.Models;
+
+namespace Ambulance.Services
+{
+    public class EmergencyService
+    {
+        private readonly List<EmergencyCase> _cases = new();
+        private readonly List<Ambulance.Models.Ambulance> _ambulances = new();
+
+        public EmergencyService()
+        {
+            // Seed some ambulances
+            _ambulances.Add(new Ambulance.Models.Ambulance("34-AMB-001", "Ali Veli"));
+            _ambulances.Add(new Ambulance.Models.Ambulance("34-AMB-002", "Ayse Demir"));
+            _ambulances.Add(new Ambulance.Models.Ambulance("34-AMB-003", "Mehmet Can"));
+        }
+
+        public EmergencyCase CreateEmergencyCase(Patient patient, Priority priority)
+        {
+            var emergencyCase = new EmergencyCase(patient, priority);
+            _cases.Add(emergencyCase);
+            return emergencyCase;
+        }
+
+        public void AddAmbulance(Ambulance.Models.Ambulance ambulance)
+        {
+            if (ambulance == null) throw new ArgumentNullException(nameof(ambulance));
+            _ambulances.Add(ambulance);
+        }
+
+        public void AssignAmbulance(string caseNo)
+        {
+            var emergencyCase = GetCase(caseNo) ?? throw new InvalidOperationException("Case not found.");
+            if (emergencyCase.Status != EmergencyStatus.Created)
+                throw new InvalidOperationException("Only cases in Created status can be assigned.");
+
+            var ambulance = _ambulances.FirstOrDefault(a => a.IsAvailable);
+            if (ambulance == null) throw new InvalidOperationException("No available ambulances.");
+
+            // Reserve ambulance so it can't be assigned to another case
+            ambulance.IsAvailable = false;
+            emergencyCase.AssignAmbulance(ambulance);
+        }
+
+        public void StartDispatch(string caseNo)
+        {
+            var emergencyCase = GetCase(caseNo) ?? throw new InvalidOperationException("Case not found.");
+            emergencyCase.StartDispatch();
+        }
+
+        public void CompleteCase(string caseNo)
+        {
+            var emergencyCase = GetCase(caseNo) ?? throw new InvalidOperationException("Case not found.");
+            emergencyCase.CompleteCase();
+        }
+
+        public EmergencyCase? GetCase(string caseNo)
+        {
+            if (string.IsNullOrWhiteSpace(caseNo)) return null;
+            return _cases.FirstOrDefault(c => c.CaseNo.Equals(caseNo, StringComparison.OrdinalIgnoreCase));
+        }
+
+        public IEnumerable<EmergencyCase> GetAllCases()
+        {
+            return _cases.AsReadOnly();
+        }
+
+        public IEnumerable<EmergencyCase> GetCasesByStatus(string status)
+        {
+            if (!Enum.TryParse<EmergencyStatus>(status, true, out var parsed))
+                throw new ArgumentException("Invalid status.", nameof(status));
+            return _cases.Where(c => c.Status == parsed);
+        }
+
+        public IEnumerable<EmergencyCase> GetHighPriorityCases()
+        {
+            return _cases.Where(c => c.Priority == Priority.High);
+        }
+
+        public IEnumerable<Ambulance.Models.Ambulance> GetAvailableAmbulances()
+        {
+            return _ambulances.Where(a => a.IsAvailable);
+        }
+
+        public int TotalCases => _cases.Count;
+        public int ActiveCases => _cases.Count(c => c.Status != EmergencyStatus.Completed);
+        public int CompletedCases => _cases.Count(c => c.Status == EmergencyStatus.Completed);
+        public int AvailableAmbulancesCount => _ambulances.Count(a => a.IsAvailable);
+    }
+}

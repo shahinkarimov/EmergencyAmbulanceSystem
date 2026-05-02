@@ -1,0 +1,14 @@
+C:\Users\sahin\source\repos\Ambulance\Ambulance\bin\Debug\net8.0\Ambulance.exe
+C:\Users\sahin\source\repos\Ambulance\Ambulance\bin\Debug\net8.0\Ambulance.deps.json
+C:\Users\sahin\source\repos\Ambulance\Ambulance\bin\Debug\net8.0\Ambulance.runtimeconfig.json
+C:\Users\sahin\source\repos\Ambulance\Ambulance\bin\Debug\net8.0\Ambulance.dll
+C:\Users\sahin\source\repos\Ambulance\Ambulance\bin\Debug\net8.0\Ambulance.pdb
+C:\Users\sahin\source\repos\Ambulance\Ambulance\obj\Debug\net8.0\Ambulance.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\sahin\source\repos\Ambulance\Ambulance\obj\Debug\net8.0\Ambulance.AssemblyInfoInputs.cache
+C:\Users\sahin\source\repos\Ambulance\Ambulance\obj\Debug\net8.0\Ambulance.AssemblyInfo.cs
+C:\Users\sahin\source\repos\Ambulance\Ambulance\obj\Debug\net8.0\Ambulance.csproj.CoreCompileInputs.cache
+C:\Users\sahin\source\repos\Ambulance\Ambulance\obj\Debug\net8.0\Ambulance.dll
+C:\Users\sahin\source\repos\Ambulance\Ambulance\obj\Debug\net8.0\refint\Ambulance.dll
+C:\Users\sahin\source\repos\Ambulance\Ambulance\obj\Debug\net8.0\Ambulance.pdb
+C:\Users\sahin\source\repos\Ambulance\Ambulance\obj\Debug\net8.0\Ambulance.genruntimeconfig.cache
+C:\Users\sahin\source\repos\Ambulance\Ambulance\obj\Debug\net8.0\ref\Ambulance.dll

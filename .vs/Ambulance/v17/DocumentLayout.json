@@ -1,0 +1,149 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\sahin\\source\\repos\\Ambulance\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{275DCCE7-BB4F-4BC4-A670-CA8E4EAFFB28}|Ambulance\\Ambulance.csproj|c:\\users\\sahin\\source\\repos\\ambulance\\ambulance\\models\\emergencycase.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{275DCCE7-BB4F-4BC4-A670-CA8E4EAFFB28}|Ambulance\\Ambulance.csproj|solutionrelative:ambulance\\models\\emergencycase.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{275DCCE7-BB4F-4BC4-A670-CA8E4EAFFB28}|Ambulance\\Ambulance.csproj|c:\\users\\sahin\\source\\repos\\ambulance\\ambulance\\models\\ambulance.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{275DCCE7-BB4F-4BC4-A670-CA8E4EAFFB28}|Ambulance\\Ambulance.csproj|solutionrelative:ambulance\\models\\ambulance.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{275DCCE7-BB4F-4BC4-A670-CA8E4EAFFB28}|Ambulance\\Ambulance.csproj|c:\\users\\sahin\\source\\repos\\ambulance\\ambulance\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{275DCCE7-BB4F-4BC4-A670-CA8E4EAFFB28}|Ambulance\\Ambulance.csproj|solutionrelative:ambulance\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{275DCCE7-BB4F-4BC4-A670-CA8E4EAFFB28}|Ambulance\\Ambulance.csproj|c:\\users\\sahin\\source\\repos\\ambulance\\ambulance\\models\\patient.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{275DCCE7-BB4F-4BC4-A670-CA8E4EAFFB28}|Ambulance\\Ambulance.csproj|solutionrelative:ambulance\\models\\patient.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{275DCCE7-BB4F-4BC4-A670-CA8E4EAFFB28}|Ambulance\\Ambulance.csproj|c:\\users\\sahin\\source\\repos\\ambulance\\ambulance\\helpers\\validationhelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{275DCCE7-BB4F-4BC4-A670-CA8E4EAFFB28}|Ambulance\\Ambulance.csproj|solutionrelative:ambulance\\helpers\\validationhelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{275DCCE7-BB4F-4BC4-A670-CA8E4EAFFB28}|Ambulance\\Ambulance.csproj|c:\\users\\sahin\\source\\repos\\ambulance\\ambulance\\models\\priority.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{275DCCE7-BB4F-4BC4-A670-CA8E4EAFFB28}|Ambulance\\Ambulance.csproj|solutionrelative:ambulance\\models\\priority.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{275DCCE7-BB4F-4BC4-A670-CA8E4EAFFB28}|Ambulance\\Ambulance.csproj|c:\\users\\sahin\\source\\repos\\ambulance\\ambulance\\services\\emergencyservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{275DCCE7-BB4F-4BC4-A670-CA8E4EAFFB28}|Ambulance\\Ambulance.csproj|solutionrelative:ambulance\\services\\emergencyservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{275DCCE7-BB4F-4BC4-A670-CA8E4EAFFB28}|Ambulance\\Ambulance.csproj|c:\\users\\sahin\\source\\repos\\ambulance\\ambulance\\models\\emergencystatus.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{275DCCE7-BB4F-4BC4-A670-CA8E4EAFFB28}|Ambulance\\Ambulance.csproj|solutionrelative:ambulance\\models\\emergencystatus.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "EmergencyCase.cs",
+              "DocumentMoniker": "C:\\Users\\sahin\\source\\repos\\Ambulance\\Ambulance\\Models\\EmergencyCase.cs",
+              "RelativeDocumentMoniker": "Ambulance\\Models\\EmergencyCase.cs",
+              "ToolTip": "C:\\Users\\sahin\\source\\repos\\Ambulance\\Ambulance\\Models\\EmergencyCase.cs",
+              "RelativeToolTip": "Ambulance\\Models\\EmergencyCase.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAA2AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-01T19:04:31.506Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Ambulance.cs",
+              "DocumentMoniker": "C:\\Users\\sahin\\source\\repos\\Ambulance\\Ambulance\\Models\\Ambulance.cs",
+              "RelativeDocumentMoniker": "Ambulance\\Models\\Ambulance.cs",
+              "ToolTip": "C:\\Users\\sahin\\source\\repos\\Ambulance\\Ambulance\\Models\\Ambulance.cs",
+              "RelativeToolTip": "Ambulance\\Models\\Ambulance.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-01T19:04:23.945Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Patient.cs",
+              "DocumentMoniker": "C:\\Users\\sahin\\source\\repos\\Ambulance\\Ambulance\\Models\\Patient.cs",
+              "RelativeDocumentMoniker": "Ambulance\\Models\\Patient.cs",
+              "ToolTip": "C:\\Users\\sahin\\source\\repos\\Ambulance\\Ambulance\\Models\\Patient.cs",
+              "RelativeToolTip": "Ambulance\\Models\\Patient.cs",
+              "ViewState": "AgIAABEAAAAAAAAAAABBwCAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-01T19:04:15.554Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "ValidationHelper.cs",
+              "DocumentMoniker": "C:\\Users\\sahin\\source\\repos\\Ambulance\\Ambulance\\Helpers\\ValidationHelper.cs",
+              "RelativeDocumentMoniker": "Ambulance\\Helpers\\ValidationHelper.cs",
+              "ToolTip": "C:\\Users\\sahin\\source\\repos\\Ambulance\\Ambulance\\Helpers\\ValidationHelper.cs",
+              "RelativeToolTip": "Ambulance\\Helpers\\ValidationHelper.cs",
+              "ViewState": "AgIAACoAAAAAAAAAAABBwEUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-01T19:04:09.203Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Priority.cs",
+              "DocumentMoniker": "C:\\Users\\sahin\\source\\repos\\Ambulance\\Ambulance\\Models\\Priority.cs",
+              "RelativeDocumentMoniker": "Ambulance\\Models\\Priority.cs",
+              "ToolTip": "C:\\Users\\sahin\\source\\repos\\Ambulance\\Ambulance\\Models\\Priority.cs",
+              "RelativeToolTip": "Ambulance\\Models\\Priority.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-01T19:04:01.554Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\sahin\\source\\repos\\Ambulance\\Ambulance\\Program.cs",
+              "RelativeDocumentMoniker": "Ambulance\\Program.cs",
+              "ToolTip": "C:\\Users\\sahin\\source\\repos\\Ambulance\\Ambulance\\Program.cs",
+              "RelativeToolTip": "Ambulance\\Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAA/AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-01T16:37:06.913Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "EmergencyService.cs",
+              "DocumentMoniker": "C:\\Users\\sahin\\source\\repos\\Ambulance\\Ambulance\\Services\\EmergencyService.cs",
+              "RelativeDocumentMoniker": "Ambulance\\Services\\EmergencyService.cs",
+              "ToolTip": "C:\\Users\\sahin\\source\\repos\\Ambulance\\Ambulance\\Services\\EmergencyService.cs",
+              "RelativeToolTip": "Ambulance\\Services\\EmergencyService.cs",
+              "ViewState": "AgIAADkAAAAAAAAAAIBJwHEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-02T06:43:31.681Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "EmergencyStatus.cs",
+              "DocumentMoniker": "C:\\Users\\sahin\\source\\repos\\Ambulance\\Ambulance\\Models\\EmergencyStatus.cs",
+              "RelativeDocumentMoniker": "Ambulance\\Models\\EmergencyStatus.cs",
+              "ToolTip": "C:\\Users\\sahin\\source\\repos\\Ambulance\\Ambulance\\Models\\EmergencyStatus.cs",
+              "RelativeToolTip": "Ambulance\\Models\\EmergencyStatus.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-01T19:03:58.353Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

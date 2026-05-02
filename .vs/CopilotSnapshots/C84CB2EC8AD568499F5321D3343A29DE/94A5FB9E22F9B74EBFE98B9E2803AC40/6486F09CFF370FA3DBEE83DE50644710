@@ -1,0 +1,29 @@
+﻿using System;
+using Ambulance.Helpers;
+
+namespace Ambulance.Models
+{
+    public class Patient
+    {
+        // X?st? modeli: Id avtomatik art?r, sah?l?r yaln?z constructor vasit?sil? t?yin olunur
+        public int Id { get; private set; }
+        public string FullName { get; private set; }
+        public string PhoneNumber { get; private set; }
+        public string Location { get; private set; }
+
+        public Patient(string fullName, string phoneNumber, string location)
+        {
+            if (!ValidationHelper.CheckFullName(fullName))
+                throw new ArgumentException("FullName must contain at least first and last name.", nameof(fullName));
+            if (!ValidationHelper.CheckPhoneNumber(phoneNumber))
+                throw new ArgumentException("PhoneNumber must be numeric and 10-15 characters.", nameof(phoneNumber));
+            if (!ValidationHelper.CheckLocation(location))
+                throw new ArgumentException("Location must not be empty.", nameof(location));
+
+            Id = ValidationHelper.GeneratePatientId();
+            FullName = fullName.Trim();
+            PhoneNumber = phoneNumber;
+            Location = location.Trim();
+        }
+    }
+}
