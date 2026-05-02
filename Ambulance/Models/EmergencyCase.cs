@@ -12,7 +12,7 @@ namespace Ambulance.Models
         // Şərhlər və yoxlamalar azərbaycanca verilmişdir.
         public string CaseNo { get; private set; }
         public Patient Patient { get; private set; }
-        public Priority Priority { get; private set; }
+        public Priority Priority { get; private set; }  
         public EmergencyStatus Status { get; private set; }
         public Ambulance? AssignedAmbulance { get; private set; }
 
